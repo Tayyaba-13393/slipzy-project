@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SlipzyD2.Models.Category>
+
+<div class="category-quick-links">
+
+    <p class="small text-muted">categories</p>
+
+    @foreach (var category in Model)
+    {
+        <a asp-controller="Purchases"
+           asp-action="Index"
+           asp-route-categoryId="@category.CategoryId"
+           class="nav-item">
+
+            <i class="bi bi-tag"></i>
+            @category.CategoryName
+
+        </a>
+    }
+
+</div>

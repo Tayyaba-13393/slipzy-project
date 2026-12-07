@@ -236,6 +236,16 @@ namespace SlipzyD2.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //[HttpGet]
+        //public async Task<IActionResult> Details(int id)
+        //{
+        //    var purchase = await _purchases.GetByIdAsync(id, UserId);
+
+        //    if (purchase == null)
+        //        return NotFound();
+
+        //    return View("Edit", purchase);
+        //}
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -244,9 +254,12 @@ namespace SlipzyD2.Controllers
             if (purchase == null)
                 return NotFound();
 
+            HttpContext.Session.SetInt32(
+                "LastViewedPurchaseId",
+                purchase.PurchaseId);
+
             return View("Edit", purchase);
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)

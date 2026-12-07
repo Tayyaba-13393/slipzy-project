@@ -85,7 +85,9 @@
                 <i class="bi bi-person"></i>
                 profile
             </a>
+            @await Component.InvokeAsync("CategoryQuickLinks")
 
+            @await Component.InvokeAsync("RecentlyViewedPurchase")
         </aside>
 
         <main class="main-content">

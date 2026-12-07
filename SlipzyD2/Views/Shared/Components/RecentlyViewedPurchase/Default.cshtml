@@ -1,0 +1,21 @@
+﻿@model SlipzyD2.Models.Purchase
+
+@if (Model != null)
+{
+    <div class="recently-viewed-box">
+
+        <p class="small text-muted">recently viewed</p>
+
+        <a asp-controller="Purchases"
+           asp-action="Details"
+           asp-route-id="@Model.PurchaseId"
+           class="nav-item">
+
+            <i class="bi bi-clock-history"></i>
+
+            @Model.StoreName
+
+        </a>
+
+    </div>
+}
