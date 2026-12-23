@@ -1,0 +1,268 @@
+﻿
+@model SlipzyD2.ViewModels.ExpensesViewModel
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Expenses";
+
+    var maxMonthly = Model.MonthlyExpenses.Any()
+        ? Model.MonthlyExpenses.Max(x => x.Amount)
+        : 0;
+
+    var maxCategory = Model.CategoryExpenses.Any()
+        ? Model.CategoryExpenses.Max(x => x.Amount)
+        : 0;
+}
+
+<div class="slipzy-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">YOUR MONEY, ORGANIZED</span>
+            <h1>my expenses</h1>
+            <p>Understand your spending and keep track of every purchase.</p>
+        </div>
+    </div>
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+    <div class="content-card expense-filter-card mb-4">
+
+        <div class="section-heading">
+            <div>
+                <h2>filter expenses</h2>
+                <p>Choose a date range to view your spending.</p>
+            </div>
+            <i class="bi bi-calendar-range section-icon"></i>
+        </div>
+
+        <form method="get"
+              asp-action="Index"
+              class="filter-form">
+
+            <div>
+                <label asp-for="FromDate">from date</label>
+                <input asp-for="FromDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div>
+                <label asp-for="ToDate">to date</label>
+                <input asp-for="ToDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="slipzy-button">
+                    <i class="bi bi-funnel"></i>
+                    apply filter
+                </button>
+
+                <a asp-action="Index" class="slipzy-outline-button">
+                    clear
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="stats-grid expense-stats">
+
+        <div class="stat-card stat-mint">
+            <div class="stat-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <span>total spending</span>
+            <strong>Rs. @Model.TotalSpent.ToString("N0")</strong>
+        </div>
+
+        <div class="stat-card stat-pink">
+            <div class="stat-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+            <span>total purchases</span>
+            <strong>@Model.TotalPurchases</strong>
+        </div>
+
+        <div class="stat-card stat-cream">
+            <div class="stat-icon">
+                <i class="bi bi-calculator"></i>
+            </div>
+            <span>average purchase</span>
+            <strong>Rs. @Model.AverageSpending.ToString("N0")</strong>
+        </div>
+
+        <div class="stat-card stat-soft">
+            <div class="stat-icon">
+                <i class="bi bi-tags"></i>
+            </div>
+            <span>categories used</span>
+            <strong>@Model.CategoryExpenses.Count</strong>
+        </div>
+
+    </div>
+
+    <div class="expense-chart-grid">
+
+        <div class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>monthly spending</h2>
+                    <p>Your spending based on purchase dates.</p>
+                </div>
+                <i class="bi bi-bar-chart-line section-icon"></i>
+            </div>
+
+            @if (!Model.MonthlyExpenses.Any())
+            {
+                <div class="empty-chart">
+                    No spending data available.
+                </div>
+            }
+            else
+            {
+                <div class="monthly-chart">
+
+                    @foreach (var month in Model.MonthlyExpenses)
+                    {
+                        var height = maxMonthly > 0
+                        ? Math.Max(5, (double)(month.Amount / maxMonthly * 100))
+                        : 0;
+
+                        <div class="chart-column">
+
+                            <strong>
+                                @month.Amount.ToString("N0")
+                            </strong>
+
+                            <div class="chart-track">
+                                <div class="chart-bar"
+                                     style="height:@(height)%">
+                                </div>
+                            </div>
+
+                            <span>@month.Month</span>
+
+                        </div>
+                    }
+
+                </div>
+            }
+        </div>
+
+        <div class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>spending by category</h2>
+                    <p>See where your money goes.</p>
+                </div>
+                <i class="bi bi-pie-chart section-icon"></i>
+            </div>
+
+            @if (!Model.CategoryExpenses.Any())
+            {
+                <div class="empty-chart">
+                    No category data available.
+                </div>
+            }
+            else
+            {
+                @foreach (var category in Model.CategoryExpenses)
+                {
+                    var percentage = Model.TotalSpent > 0
+                    ? (double)(category.Amount / Model.TotalSpent * 100)
+                    : 0;
+
+                    <div class="category-spending-item">
+
+                        <div class="category-spending-heading">
+                            <strong>@category.Category</strong>
+
+                            <span>
+                                Rs. @category.Amount.ToString("N0")
+                            </span>
+                        </div>
+
+                        <div class="slipzy-progress">
+                            <div class="slipzy-progress-bar"
+                                 style="width:@(percentage)%">
+                            </div>
+                        </div>
+
+                        <small>@percentage.ToString("0.0")% of spending</small>
+
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+
+    <div class="content-card expense-history">
+
+        <div class="section-heading">
+            <div>
+                <h2>expense history</h2>
+                <p>Your recorded purchases and their amounts.</p>
+            </div>
+            <span class="record-count">
+                @Model.Expenses.Count records
+            </span>
+        </div>
+
+        @if (!Model.Expenses.Any())
+        {
+            <div class="empty-chart">
+                No expenses found for this date range.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table slipzy-table">
+                    <thead>
+                        <tr>
+                            <th>date</th>
+                            <th>store</th>
+                            <th>category</th>
+                            <th>products</th>
+                            <th class="text-end">amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var expense in Model.Expenses)
+                        {
+                            <tr>
+                                <td>
+                                    @expense.PurchaseDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>@expense.StoreName</td>
+
+                                <td>
+                                    <span class="category-tag">
+                                        @expense.CategoryName
+                                    </span>
+                                </td>
+
+                                <td>@expense.ProductNames</td>
+
+                                <td class="text-end fw-bold">
+                                    Rs. @expense.TotalAmount.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

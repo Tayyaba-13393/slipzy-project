@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+
+using Microsoft.AspNetCore.Mvc;
+using SlipzyD2.Models;
 using SlipzyD2.Repositories.Interfaces;
 using System.Security.Claims;
 
@@ -21,7 +24,7 @@ namespace SlipzyD2.ViewComponents
 
             if (!purchaseId.HasValue)
             {
-                return View(null);
+                return View("Default", (Purchase?)null);
             }
 
             string? userId = UserClaimsPrincipal
@@ -29,14 +32,15 @@ namespace SlipzyD2.ViewComponents
 
             if (string.IsNullOrEmpty(userId))
             {
-                return View(null);
+                return View("Default", (Purchase?)null);
             }
 
-            var purchase = await _repository.GetByIdAsync(
+            Purchase? purchase = await _repository.GetByIdAsync(
                 purchaseId.Value,
-                userId);
+                userId
+            );
 
-            return View(purchase);
+            return View("Default", purchase);
         }
     }
 }

@@ -1,0 +1,240 @@
+﻿
+@model SlipzyD2.ViewModels.ReportsViewModel
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Reports";
+}
+
+<div class="slipzy-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">YOUR PURCHASE INSIGHTS</span>
+            <h1>reports & analytics</h1>
+            <p>Generate reports and understand your purchase history.</p>
+        </div>
+
+        <a asp-action="ExportCsv"
+           asp-route-fromDate="@Model.FromDate?.ToString("yyyy-MM-dd")"
+           asp-route-toDate="@Model.ToDate?.ToString("yyyy-MM-dd")"
+           class="slipzy-button">
+            <i class="bi bi-download"></i>
+            export CSV
+        </a>
+    </div>
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3"></div>
+
+    <div class="report-intro">
+
+        <div>
+            <span class="eyebrow">LET'S TAKE A LOOK</span>
+            <h2>Your spending story, made simple.</h2>
+            <p>
+                Select a date range and generate a summary
+                of your purchases and expenses.
+            </p>
+        </div>
+
+        <img src="~/assets/bunny.png"
+             alt="Slipzy bunny mascot"
+             class="report-bunny" />
+
+    </div>
+
+    <div class="content-card report-filter-card mb-4">
+
+        <div class="section-heading">
+            <div>
+                <h2>generate your report</h2>
+                <p>Select the period you want to analyze.</p>
+            </div>
+
+            <i class="bi bi-file-earmark-bar-graph section-icon"></i>
+        </div>
+
+        <form method="get"
+              asp-action="Index"
+              class="filter-form">
+
+            <div>
+                <label asp-for="FromDate">start date</label>
+                <input asp-for="FromDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div>
+                <label asp-for="ToDate">end date</label>
+                <input asp-for="ToDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="slipzy-button">
+                    <i class="bi bi-file-earmark-check"></i>
+                    generate report
+                </button>
+
+                <a asp-action="Index"
+                   class="slipzy-outline-button">
+                    clear
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="stats-grid report-stats">
+
+        <div class="stat-card stat-mint">
+            <div class="stat-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+            <span>total purchases</span>
+            <strong>@Model.TotalPurchases</strong>
+        </div>
+
+        <div class="stat-card stat-pink">
+            <div class="stat-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <span>total spent</span>
+            <strong>Rs. @Model.TotalSpent.ToString("N0")</strong>
+        </div>
+
+        <div class="stat-card stat-cream">
+            <div class="stat-icon">
+                <i class="bi bi-calculator"></i>
+            </div>
+            <span>average purchase</span>
+            <strong>Rs. @Model.AveragePurchase.ToString("N0")</strong>
+        </div>
+
+    </div>
+
+    <div class="content-card report-category-card mb-4">
+
+        <div class="section-heading">
+            <div>
+                <h2>category spending breakdown</h2>
+                <p>Compare your spending across categories.</p>
+            </div>
+
+            <i class="bi bi-pie-chart section-icon"></i>
+        </div>
+
+        @if (!Model.CategoryTotals.Any())
+        {
+            <div class="empty-chart">
+                No category spending data available.
+            </div>
+        }
+        else
+        {
+            @foreach (var category in Model.CategoryTotals)
+            {
+                var percentage = Model.TotalSpent > 0
+                ? (double)(category.Amount / Model.TotalSpent * 100)
+                : 0;
+
+                <div class="category-spending-item">
+
+                    <div class="category-spending-heading">
+                        <strong>@category.CategoryName</strong>
+
+                        <span>
+                            Rs. @category.Amount.ToString("N2")
+                        </span>
+                    </div>
+
+                    <div class="slipzy-progress">
+                        <div class="slipzy-progress-bar"
+                             style="width:@(percentage)%">
+                        </div>
+                    </div>
+
+                    <small>
+                        @percentage.ToString("0.0")% of total spending
+                    </small>
+
+                </div>
+            }
+        }
+
+    </div>
+
+    <div class="content-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>purchase details</h2>
+                <p>Detailed records included in this report.</p>
+            </div>
+
+            <a asp-action="ExportCsv"
+               asp-route-fromDate="@Model.FromDate?.ToString("yyyy-MM-dd")"
+               asp-route-toDate="@Model.ToDate?.ToString("yyyy-MM-dd")"
+               class="slipzy-outline-button">
+                <i class="bi bi-download"></i>
+                download
+            </a>
+        </div>
+
+        @if (!Model.Purchases.Any())
+        {
+            <div class="empty-chart">
+                No purchases found for the selected period.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table slipzy-table">
+                    <thead>
+                        <tr>
+                            <th>date</th>
+                            <th>store</th>
+                            <th>category</th>
+                            <th>products</th>
+                            <th class="text-end">amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var purchase in Model.Purchases)
+                        {
+                            <tr>
+                                <td>
+                                    @purchase.PurchaseDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>@purchase.StoreName</td>
+
+                                <td>
+                                    <span class="category-tag">
+                                        @purchase.CategoryName
+                                    </span>
+                                </td>
+
+                                <td>@purchase.ProductNames</td>
+
+                                <td class="text-end fw-bold">
+                                    Rs. @purchase.TotalAmount.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,195 @@
+﻿
+
+@model SlipzyD2.ViewModels.ProfileViewModel
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="slipzy-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">YOUR PERSONAL SPACE</span>
+            <h1>my profile</h1>
+            <p>Manage your account information and keep it up to date.</p>
+        </div>
+    </div>
+
+    <div class="profile-design-wrapper">
+
+        <div class="profile-welcome-card">
+
+            <div class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <h2>@Model.FullName</h2>
+
+            <p>@Model.Email</p>
+
+            <span class="profile-member-tag">
+                <i class="bi bi-patch-check-fill"></i>
+                Slipzy member
+            </span>
+
+            <img src="~/assets/bunny.png"
+                 alt="Slipzy bunny"
+                 class="profile-bunny" />
+
+        </div>
+
+        <div class="content-card profile-form-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>account information</h2>
+                    <p>Update your personal details.</p>
+                </div>
+
+                <i class="bi bi-person-gear section-icon"></i>
+            </div>
+
+            <form asp-action="Index"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="profile-form-section">
+
+                    <h3>
+                        <i class="bi bi-person"></i>
+                        personal details
+                    </h3>
+
+                    <div class="profile-field">
+
+                        <label asp-for="FullName"></label>
+
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Enter your full name" />
+
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="profile-field">
+
+                        <label asp-for="Email"></label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="Enter your email" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="profile-field">
+
+                        <label asp-for="PhoneNumber"></label>
+
+                        <input asp-for="PhoneNumber"
+                               type="tel"
+                               class="form-control"
+                               placeholder="Enter your phone number" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-form-section">
+
+                    <h3>
+                        <i class="bi bi-lock"></i>
+                        change password
+                    </h3>
+
+                    <p class="profile-hint">
+                        Leave these fields empty if you don't want
+                        to change your password.
+                    </p>
+
+                    <div class="profile-field">
+
+                        <label asp-for="CurrentPassword"></label>
+
+                        <input asp-for="CurrentPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               placeholder="Enter current password" />
+
+                        <span asp-validation-for="CurrentPassword"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="profile-field">
+
+                        <label asp-for="NewPassword"></label>
+
+                        <input asp-for="NewPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="new-password"
+                               placeholder="Enter new password" />
+
+                        <span asp-validation-for="NewPassword"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="profile-field">
+
+                        <label asp-for="ConfirmNewPassword"></label>
+
+                        <input asp-for="ConfirmNewPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="new-password"
+                               placeholder="Confirm new password" />
+
+                        <span asp-validation-for="ConfirmNewPassword"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+
+                    <button type="submit" class="slipzy-button">
+                        <i class="bi bi-check2-circle"></i>
+                        save changes
+                    </button>
+
+                    <a asp-action="Index"
+                       class="slipzy-outline-button">
+                        cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

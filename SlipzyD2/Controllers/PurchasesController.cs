@@ -1,7 +1,8 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using SlipzyD2.Data;
+using SlipzyD2.Hubs;
 using SlipzyD2.Models;
 using SlipzyD2.Repositories.Interfaces;
 using SlipzyD2.ViewModels;
@@ -15,21 +16,25 @@ namespace SlipzyD2.Controllers
         private readonly IPurchaseRepository _purchases;
         private readonly ICategoryRepository _categories;
         private readonly IWebHostEnvironment _environment;
+        private readonly IHubContext<NotificationHub> _hub;
 
         public PurchasesController(
             IPurchaseRepository purchases,
             ICategoryRepository categories,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            IHubContext<NotificationHub> hub)
         {
             _purchases = purchases;
             _categories = categories;
             _environment = environment;
+            _hub = hub;
         }
 
         private string UserId =>
             User.FindFirstValue(ClaimTypes.NameIdentifier)
             ?? throw new InvalidOperationException("User is not logged in.");
 
+        // PURCHASE LIST
         public async Task<IActionResult> Index(
             string? search,
             int? categoryId,
@@ -59,6 +64,7 @@ namespace SlipzyD2.Controllers
             return View(vm);
         }
 
+        // CREATE - GET
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -67,6 +73,7 @@ namespace SlipzyD2.Controllers
             return View(new CreatePurchaseViewModel());
         }
 
+        // CREATE - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreatePurchaseViewModel model)
@@ -108,24 +115,29 @@ namespace SlipzyD2.Controllers
                         !allowedTypes.Contains(file.ContentType))
                     {
                         ModelState.AddModelError(
-                            "Receipt", "Upload a JPG, PNG or WEBP image up to 5 MB.");
+                            "Receipt",
+                            "Upload a JPG, PNG or WEBP image up to 5 MB.");
 
                         ViewBag.Categories = await _categories.GetAllAsync();
                         return View(model);
                     }
 
                     var folder = Path.Combine(
-                        _environment.WebRootPath, "uploads", "receipts");
+                        _environment.WebRootPath,
+                        "uploads",
+                        "receipts");
 
                     Directory.CreateDirectory(folder);
 
-                    var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+                    var extension = Path.GetExtension(file.FileName)
+                        .ToLowerInvariant();
 
                     var fileName = $"{Guid.NewGuid():N}{extension}";
 
                     var fullPath = Path.Combine(folder, fileName);
 
-                    await using (var stream = new FileStream(fullPath, FileMode.Create))
+                    await using (var stream = new FileStream(
+                        fullPath, FileMode.Create))
                     {
                         await file.CopyToAsync(stream);
                     }
@@ -166,10 +178,23 @@ namespace SlipzyD2.Controllers
                     WarrantyMonths = model.WarrantyMonths,
                     WarrantyExpiry = expiry,
                     ReturnDeadline = model.ReturnDeadline,
-                    TotalAmount = items.Sum(x => x.Quantity * x.UnitPrice)
+                    TotalAmount = items.Sum(
+                        x => x.Quantity * x.UnitPrice)
                 };
 
+                // Save purchase
                 await _purchases.CreateAsync(purchase, items, receipt);
+
+                // Send real-time SignalR notification to this user
+                await _hub.Clients
+                    .Group($"user-{UserId}")
+                    .SendAsync(
+                        "ReceiveNotification",
+                        new
+                        {
+                            title = "Purchase saved",
+                            message = $"{model.StoreName} was added to your purchases."
+                        });
 
                 TempData["Success"] = "Purchase saved successfully!";
 
@@ -177,11 +202,15 @@ namespace SlipzyD2.Controllers
             }
             catch
             {
-                if (savedPath != null && System.IO.File.Exists(savedPath))
+                if (savedPath != null &&
+                    System.IO.File.Exists(savedPath))
+                {
                     System.IO.File.Delete(savedPath);
+                }
 
                 ModelState.AddModelError(
-                    "", "The purchase could not be saved. Please try again.");
+                    "",
+                    "The purchase could not be saved. Please try again.");
 
                 ViewBag.Categories = await _categories.GetAllAsync();
 
@@ -189,6 +218,7 @@ namespace SlipzyD2.Controllers
             }
         }
 
+        // EDIT - GET
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -202,10 +232,49 @@ namespace SlipzyD2.Controllers
             return View(purchase);
         }
 
+        //// EDIT - POST
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Edit(Purchase model)
+        //{
+        //    var existing = await _purchases.GetByIdAsync(
+        //        model.PurchaseId, UserId);
+
+        //    if (existing == null)
+        //        return NotFound();
+
+        //    if (!ModelState.IsValid)
+        //    {
+        //        ViewBag.Categories = await _categories.GetAllAsync();
+        //        model.Items = existing.Items;
+        //        model.Receipts = existing.Receipts;
+        //        return View(model);
+        //    }
+
+        //    model.UserId = UserId;
+
+        //    model.WarrantyExpiry =
+        //        model.WarrantyStart.HasValue &&
+        //        model.WarrantyMonths.HasValue &&
+        //        model.WarrantyMonths.Value > 0
+        //            ? model.WarrantyStart.Value.AddMonths(
+        //                model.WarrantyMonths.Value)
+        //            : null;
+
+        //    await _purchases.UpdateAsync(model);
+
+        //    TempData["Success"] = "Purchase updated successfully.";
+
+        //    return RedirectToAction(nameof(Index));
+        //}
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Purchase model)
         {
+            // Set the logged-in user's ID BEFORE validation
+            model.UserId = UserId;
+
             var existing = await _purchases.GetByIdAsync(
                 model.PurchaseId, UserId);
 
@@ -215,18 +284,19 @@ namespace SlipzyD2.Controllers
             if (!ModelState.IsValid)
             {
                 ViewBag.Categories = await _categories.GetAllAsync();
+
                 model.Items = existing.Items;
                 model.Receipts = existing.Receipts;
+
                 return View(model);
             }
-
-            model.UserId = UserId;
 
             model.WarrantyExpiry =
                 model.WarrantyStart.HasValue &&
                 model.WarrantyMonths.HasValue &&
                 model.WarrantyMonths.Value > 0
-                    ? model.WarrantyStart.Value.AddMonths(model.WarrantyMonths.Value)
+                    ? model.WarrantyStart.Value.Date.AddMonths(
+                        model.WarrantyMonths.Value)
                     : null;
 
             await _purchases.UpdateAsync(model);
@@ -236,16 +306,7 @@ namespace SlipzyD2.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        //[HttpGet]
-        //public async Task<IActionResult> Details(int id)
-        //{
-        //    var purchase = await _purchases.GetByIdAsync(id, UserId);
-
-        //    if (purchase == null)
-        //        return NotFound();
-
-        //    return View("Edit", purchase);
-        //}
+        // DETAILS
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -260,6 +321,8 @@ namespace SlipzyD2.Controllers
 
             return View("Edit", purchase);
         }
+
+        // DELETE
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -271,6 +334,8 @@ namespace SlipzyD2.Controllers
 
             return Json(new { success = true });
         }
+
+        // SEARCH
         [HttpGet]
         public async Task<IActionResult> Search(string? term)
         {

@@ -1,0 +1,208 @@
+﻿
+@model SlipzyD2.ViewModels.WarrantiesViewModel
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Warranties";
+}
+
+<div class="slipzy-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">PROTECT YOUR PURCHASES</span>
+            <h1>warranties & returns</h1>
+            <p>Keep track of your product protection and return deadlines.</p>
+        </div>
+    </div>
+
+    @if (Model.ExpiringSoon > 0)
+    {
+        <div class="slipzy-reminder">
+            <div class="reminder-icon">
+                <i class="bi bi-bell"></i>
+            </div>
+
+            <div>
+                <strong>Warranty reminder!</strong>
+                <p>
+                    You have @Model.ExpiringSoon warranty
+                    @(Model.ExpiringSoon == 1 ? "period" : "periods")
+                    expiring within 30 days.
+                </p>
+            </div>
+        </div>
+    }
+
+    <div class="stats-grid warranty-stats">
+
+        <div class="stat-card stat-mint">
+            <div class="stat-icon">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <span>active warranties</span>
+            <strong>@Model.ActiveWarranties</strong>
+        </div>
+
+        <div class="stat-card stat-pink">
+            <div class="stat-icon">
+                <i class="bi bi-shield-x"></i>
+            </div>
+            <span>expired warranties</span>
+            <strong>@Model.ExpiredWarranties</strong>
+        </div>
+
+        <div class="stat-card stat-cream">
+            <div class="stat-icon">
+                <i class="bi bi-arrow-return-left"></i>
+            </div>
+            <span>active return windows</span>
+            <strong>@Model.ActiveReturns</strong>
+        </div>
+
+        <div class="stat-card stat-soft">
+            <div class="stat-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <span>expiring soon</span>
+            <strong>@Model.ExpiringSoon</strong>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>your warranty records</h2>
+            <p>All your purchase protection details in one place.</p>
+        </div>
+
+        <div class="filter-pills">
+            <a asp-action="Index"
+               asp-route-filter="all"
+               class="filter-pill @(Model.Filter == "all" ? "selected" : "")">
+                all
+            </a>
+
+            <a asp-action="Index"
+               asp-route-filter="active"
+               class="filter-pill @(Model.Filter == "active" ? "selected" : "")">
+                active
+            </a>
+
+            <a asp-action="Index"
+               asp-route-filter="expired"
+               class="filter-pill @(Model.Filter == "expired" ? "selected" : "")">
+                expired
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Records.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-shield-check"></i>
+            <h3>No warranty records found</h3>
+            <p>Add a purchase with warranty information to see it here.</p>
+
+            <a asp-controller="Purchases"
+               asp-action="Create"
+               class="slipzy-button">
+                <i class="bi bi-plus-lg"></i>
+                add purchase
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="warranty-grid">
+
+            @foreach (var item in Model.Records)
+            {
+                <div class="warranty-design-card">
+
+                    <div class="warranty-card-top">
+                        <div class="warranty-product-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        @if (item.WarrantyExpiry.HasValue)
+                        {
+                            <span class="status-pill @(item.WarrantyActive ? "status-active" : "status-expired")">
+                                @(item.WarrantyActive ? "active" : "expired")
+                            </span>
+                        }
+                    </div>
+
+                    <h3>@(item.ProductNames ?? "Purchase")</h3>
+
+                    <p class="store-name">
+                        <i class="bi bi-shop"></i>
+                        @item.StoreName
+                    </p>
+
+                    <div class="warranty-detail">
+                        <span>purchase date</span>
+                        <strong>@item.PurchaseDate.ToString("dd MMM yyyy")</strong>
+                    </div>
+
+                    @if (item.WarrantyExpiry.HasValue)
+                    {
+                        <div class="warranty-detail">
+                            <span>warranty expiry</span>
+                            <strong>
+                                @item.WarrantyExpiry.Value.ToString("dd MMM yyyy")
+                            </strong>
+                        </div>
+
+                        <div class="progress-info">
+                            <span>warranty period elapsed</span>
+                            <strong>@item.WarrantyProgress%</strong>
+                        </div>
+
+                        <div class="slipzy-progress">
+                            <div class="slipzy-progress-bar"
+                                 style="width:@(item.WarrantyProgress)%">
+                            </div>
+                        </div>
+
+                        @if (item.WarrantyActive &&
+                             item.DaysUntilExpiry.HasValue)
+                        {
+                            <p class="days-left">
+                                <i class="bi bi-clock"></i>
+                                @item.DaysUntilExpiry days remaining
+                            </p>
+                        }
+                        else if (!item.WarrantyActive)
+                        {
+                            <p class="expired-note">
+                                <i class="bi bi-exclamation-circle"></i>
+                                Warranty period ended
+                            </p>
+                        }
+                    }
+
+                    @if (item.ReturnDeadline.HasValue)
+                    {
+                        <div class="return-section">
+                            <span>return deadline</span>
+
+                            <strong>
+                                @item.ReturnDeadline.Value.ToString("dd MMM yyyy")
+                            </strong>
+
+                            <span class="status-pill @(item.ReturnWindowActive ? "status-active" : "status-expired")">
+                                @(item.ReturnWindowActive
+                                    ? "return available"
+                                    : "return period ended")
+                            </span>
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

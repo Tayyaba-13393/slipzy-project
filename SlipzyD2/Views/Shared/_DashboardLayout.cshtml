@@ -13,21 +13,27 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
           rel="stylesheet" />
 
-    <link rel="stylesheet" href="~/css/slipzy-d3.css"
+    <link rel="stylesheet"
+          href="~/css/slipzy-d3.css"
           asp-append-version="true" />
-
+    <link rel="stylesheet"
+          href="~/css/slipzy-pages.css"
+          asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
 
     <header class="top-header">
 
-        <a asp-controller="Dashboard" asp-action="Index" class="brand">
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="brand">
             <img src="~/assets/bunny.png" alt="Slipzy" />
             <span>Slipzy</span>
         </a>
 
         <nav class="header-links">
+
             <a asp-controller="Home" asp-action="Index">home</a>
             <a href="#">about</a>
             <a href="#">features</a>
@@ -36,58 +42,102 @@
                 @(User.Identity?.Name ?? "Account")
             </span>
 
-            <form asp-controller="Account" asp-action="Logout" method="post">
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
                 @Html.AntiForgeryToken()
-                <button class="logout-button" type="submit">log out</button>
+                <button class="logout-button" type="submit">
+                    log out
+                </button>
             </form>
-        </nav>
 
+        </nav>
     </header>
 
     <div class="dashboard-shell">
 
         <aside class="sidebar">
 
-            <a asp-controller="Dashboard" asp-action="Index"
+            <a asp-controller="Dashboard"
+               asp-action="Index"
                class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
                 <i class="bi bi-grid"></i>
                 dashboard
             </a>
 
-            <a asp-controller="Purchases" asp-action="Index"
+            <a asp-controller="Purchases"
+               asp-action="Index"
                class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Purchases" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
                 <i class="bi bi-bookmark"></i>
                 my purchases
             </a>
 
-            <a asp-controller="Purchases" asp-action="Create"
+            <a asp-controller="Purchases"
+               asp-action="Create"
                class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")">
                 <i class="bi bi-plus-lg"></i>
                 add purchase
             </a>
 
-            <a href="#" class="nav-item">
+            @* <a asp-controller="Warranties"
+               asp-action="Index"
+               class="nav-item">
                 <i class="bi bi-shield"></i>
                 warranties
             </a>
 
-            <a href="#" class="nav-item">
+            <a asp-controller="Expenses"
+               asp-action="Index"
+               class="nav-item">
                 <i class="bi bi-bar-chart"></i>
                 expenses
             </a>
 
-            <a href="#" class="nav-item">
+            <a asp-controller="Reports"
+               asp-action="Index"
+               class="nav-item">
                 <i class="bi bi-file-earmark"></i>
                 reports
             </a>
 
-            <a href="#" class="nav-item">
+            <a asp-controller="Profile"
+               asp-action="Index"
+               class="nav-item">
+                <i class="bi bi-person"></i>
+                profile
+            </a> *@
+            <a asp-controller="Warranties"
+               asp-action="Index"
+               class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Warranties" ? "active" : "")">
+
+                <i class="bi bi-shield"></i>
+                warranties
+            </a>
+            <a asp-controller="Expenses"
+               asp-action="Index"
+               class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Expenses" ? "active" : "")">
+
+                <i class="bi bi-bar-chart"></i>
+                expenses
+            </a>
+            <a asp-controller="Reports"
+               asp-action="Index"
+               class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reports" ? "active" : "")">
+
+                <i class="bi bi-file-earmark"></i>
+                reports
+            </a>
+            <a asp-controller="Profile"
+               asp-action="Index"
+               class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : "")">
+
                 <i class="bi bi-person"></i>
                 profile
             </a>
-            @await Component.InvokeAsync("CategoryQuickLinks")
+            @* @await Component.InvokeAsync("CategoryQuickLinks") *@
 
             @await Component.InvokeAsync("RecentlyViewedPurchase")
+
         </aside>
 
         <main class="main-content">
@@ -102,14 +152,41 @@
             @RenderBody()
 
         </main>
+    </div>
 
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="slipzyToast"
+             class="toast"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true">
+
+            <div class="toast-header">
+                <strong id="slipzyToastTitle" class="me-auto">
+                    Slipzy
+                </strong>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="toast">
+                </button>
+            </div>
+
+            <div id="slipzyToastMessage" class="toast-body"></div>
+        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
 
+    @* <script src="~/js/slipzy-notifications.js"
+            asp-append-version="true"></script> *@
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

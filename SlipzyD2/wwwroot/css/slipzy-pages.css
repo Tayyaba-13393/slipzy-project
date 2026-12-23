@@ -1,0 +1,994 @@
+﻿/*
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #163628;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    color: #68766d;
+    margin: 0;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid #dce8df;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(22, 54, 40, .04);
+}
+
+.content-card h2 {
+    color: #163628;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.content-card .form-control {
+    border-radius: 9px;
+    border-color: #d5e1d8;
+}
+
+.content-card .form-control:focus {
+    border-color: #69c998;
+    box-shadow: 0 0 0 .2rem rgba(105, 201, 152, .18);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #dce8df;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat-card span {
+    display: block;
+    color: #68766d;
+    font-size: .85rem;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    color: #163628;
+    font-size: 1.5rem;
+}
+
+.warranty-card {
+    border-left: 5px solid #69c998;
+}
+
+.warranty-card h5 {
+    color: #163628;
+    font-weight: 700;
+}
+
+.table thead th {
+    color: #163628;
+    background: #f2f8f3;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.progress {
+    height: 10px;
+    border-radius: 20px;
+    background: #e8efe9;
+}
+
+.progress-bar {
+    border-radius: 20px;
+}
+
+.profile-card {
+    max-width: 700px;
+}
+
+@media(max-width:768px) {
+    .content-card {
+        padding: 16px;
+    }
+}
+
+@media print {
+    .sidebar,
+    .top-header,
+    form,
+    .btn {
+        display: none !important;
+    }
+
+    .content-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+*/
+
+/* =========================================
+   SLIPZY - SHARED PAGE DESIGN
+========================================= */
+
+.slipzy-page {
+    width: 100%;
+    color: #163628;
+    padding-bottom: 35px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+    .page-heading h1 {
+        color: #163628;
+        font-size: 30px;
+        font-weight: 750;
+        margin: 6px 0;
+    }
+
+    .page-heading p {
+        color: #68766d;
+        margin: 0;
+        font-size: 14px;
+    }
+
+.eyebrow {
+    color: #69a987;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.content-card {
+    background: #fff;
+    border: 1px solid #e1ebe3;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(22, 54, 40, .035);
+}
+
+    .content-card h2 {
+        color: #163628;
+        font-size: 17px;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+    .section-heading p {
+        color: #849087;
+        font-size: 12px;
+        margin: 0;
+    }
+
+.section-icon {
+    color: #69c998;
+    font-size: 23px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e3ebe5;
+    border-radius: 16px;
+    padding: 19px;
+    position: relative;
+}
+
+    .stat-card span {
+        display: block;
+        font-size: 12px;
+        color: #68766d;
+        margin: 12px 0 7px;
+    }
+
+    .stat-card strong {
+        display: block;
+        font-size: 23px;
+        color: #163628;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 17px;
+    color: #163628;
+}
+
+.stat-mint {
+    background: #f0faf3;
+}
+
+    .stat-mint .stat-icon {
+        background: #d9f3e2;
+    }
+
+.stat-pink {
+    background: #fff5f7;
+}
+
+    .stat-pink .stat-icon {
+        background: #fbe0e7;
+    }
+
+.stat-cream {
+    background: #fffaf0;
+}
+
+    .stat-cream .stat-icon {
+        background: #f9ebc9;
+    }
+
+.stat-soft {
+    background: #f1f8f4;
+}
+
+    .stat-soft .stat-icon {
+        background: #dceee3;
+    }
+
+/* =========================================
+   BUTTONS AND FILTERS
+========================================= */
+
+.slipzy-button,
+.slipzy-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.slipzy-button {
+    border: 1px solid #163628;
+    background: #163628;
+    color: white;
+}
+
+    .slipzy-button:hover {
+        background: #28553e;
+        color: white;
+    }
+
+.slipzy-outline-button {
+    border: 1px solid #cbdcd0;
+    color: #163628;
+    background: white;
+}
+
+    .slipzy-outline-button:hover {
+        background: #edf7ef;
+        color: #163628;
+    }
+
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 15px;
+}
+
+    .filter-form label,
+    .profile-field label {
+        display: block;
+        color: #40564a;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .filter-form .form-control,
+    .profile-field .form-control {
+        min-height: 43px;
+        border: 1px solid #dce7de;
+        border-radius: 9px;
+        font-size: 13px;
+        color: #163628;
+        background: #fff;
+    }
+
+        .filter-form .form-control:focus,
+        .profile-field .form-control:focus {
+            border-color: #69c998;
+            box-shadow: 0 0 0 .18rem rgba(105, 201, 152, .17);
+        }
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   WARRANTIES
+========================================= */
+
+.slipzy-reminder {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff7e9;
+    border: 1px solid #f5e4bd;
+    border-radius: 14px;
+    padding: 17px 20px;
+    margin-bottom: 22px;
+}
+
+.reminder-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9e8bd;
+    color: #88621c;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.slipzy-reminder strong {
+    font-size: 14px;
+    color: #70521b;
+}
+
+.slipzy-reminder p {
+    margin: 3px 0 0;
+    color: #89734b;
+    font-size: 12px;
+}
+
+.warranty-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    display: inline-block;
+    padding: 8px 17px;
+    border-radius: 30px;
+    border: 1px solid #dce8df;
+    color: #607367;
+    background: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+    .filter-pill.selected {
+        background: #163628;
+        color: white;
+        border-color: #163628;
+    }
+
+.warranty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.warranty-design-card {
+    background: white;
+    border: 1px solid #e0e9e2;
+    border-radius: 16px;
+    padding: 19px;
+    box-shadow: 0 3px 12px rgba(22, 54, 40, .035);
+}
+
+.warranty-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.warranty-product-icon {
+    width: 42px;
+    height: 42px;
+    background: #e9f7ed;
+    color: #367c52;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.warranty-design-card h3 {
+    color: #163628;
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.store-name {
+    font-size: 12px;
+    color: #819087;
+    margin-bottom: 18px;
+}
+
+.warranty-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 11px 0;
+    font-size: 11px;
+}
+
+    .warranty-detail span,
+    .return-section > span:first-child {
+        color: #849087;
+    }
+
+    .warranty-detail strong,
+    .return-section strong {
+        color: #304b3a;
+        text-align: right;
+    }
+
+.status-pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.status-active {
+    background: #e3f5e8;
+    color: #267044;
+}
+
+.status-expired {
+    background: #fce9ed;
+    color: #b64d60;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0 7px;
+    font-size: 10px;
+    color: #849087;
+}
+
+    .progress-info strong {
+        color: #163628;
+    }
+
+.slipzy-progress {
+    height: 8px;
+    background: #e9f0ea;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.slipzy-progress-bar {
+    height: 100%;
+    background: #69c998;
+    border-radius: 20px;
+}
+
+.days-left,
+.expired-note {
+    margin: 12px 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.days-left {
+    color: #b07c28;
+}
+
+.expired-note {
+    color: #bb5366;
+}
+
+.return-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid #edf1ed;
+    margin-top: 15px;
+    padding-top: 13px;
+    font-size: 11px;
+}
+
+/* =========================================
+   EXPENSES
+========================================= */
+
+.expense-chart-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 17px;
+    margin-bottom: 20px;
+}
+
+.monthly-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    min-height: 220px;
+    padding: 18px 5px 0;
+    overflow-x: auto;
+}
+
+.chart-column {
+    min-width: 42px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+    .chart-column > strong {
+        font-size: 10px;
+        color: #64796b;
+        white-space: nowrap;
+    }
+
+.chart-track {
+    width: min(100%, 40px);
+    height: 125px;
+    display: flex;
+    align-items: flex-end;
+    background: #f0f6f1;
+    border-radius: 8px 8px 3px 3px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    min-height: 4px;
+    background: #69c998;
+    border-radius: 8px 8px 3px 3px;
+}
+
+.chart-column > span {
+    font-size: 10px;
+    color: #849087;
+    white-space: nowrap;
+}
+
+.category-spending-item {
+    margin-bottom: 20px;
+}
+
+.category-spending-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+    .category-spending-heading strong {
+        color: #304b3a;
+    }
+
+    .category-spending-heading span {
+        color: #163628;
+        font-weight: 700;
+    }
+
+.category-spending-item small {
+    display: block;
+    color: #849087;
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.expense-history {
+    margin-top: 20px;
+}
+
+/* =========================================
+   REPORTS
+========================================= */
+
+.report-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #eaf7ee;
+    border: 1px solid #d8ecde;
+    border-radius: 17px;
+    padding: 22px 28px;
+    margin-bottom: 22px;
+    min-height: 155px;
+}
+
+    .report-intro h2 {
+        color: #163628;
+        font-size: 21px;
+        font-weight: 750;
+        margin: 8px 0;
+    }
+
+    .report-intro p {
+        max-width: 450px;
+        color: #63786a;
+        font-size: 12px;
+        margin: 0;
+    }
+
+.report-bunny {
+    width: 105px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.report-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile-design-wrapper {
+    display: grid;
+    grid-template-columns: minmax(220px, .75fr) minmax(0, 1.7fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.profile-welcome-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 290px;
+    padding: 25px 20px;
+    background: #eaf7ee;
+    border: 1px solid #d7ebdc;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 76px;
+    height: 76px;
+    margin: 5px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ccebd6;
+    color: #163628;
+    font-size: 35px;
+}
+
+.profile-welcome-card h2 {
+    font-size: 19px;
+    font-weight: 750;
+    color: #163628;
+    overflow-wrap: anywhere;
+}
+
+.profile-welcome-card > p {
+    font-size: 12px;
+    color: #6d8273;
+    overflow-wrap: anywhere;
+}
+
+.profile-member-tag {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: white;
+    color: #367c52;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.profile-bunny {
+    display: block;
+    width: 95px;
+    height: 90px;
+    object-fit: contain;
+    margin: 15px auto 0;
+}
+
+.profile-form-card {
+    min-width: 0;
+}
+
+.profile-form-section {
+    padding: 5px 0 20px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+    .profile-form-section h3 {
+        font-size: 14px;
+        font-weight: 750;
+        color: #163628;
+        margin-bottom: 16px;
+    }
+
+        .profile-form-section h3 i {
+            margin-right: 7px;
+            color: #69a987;
+        }
+
+.profile-hint {
+    color: #879389;
+    font-size: 11px;
+    margin: -7px 0 15px;
+}
+
+.profile-field {
+    margin-bottom: 15px;
+}
+
+    .profile-field .form-control {
+        padding: 10px 12px;
+    }
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   TABLES AND EMPTY STATES
+========================================= */
+
+.slipzy-table {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+    .slipzy-table thead th {
+        background: #f0f7f1;
+        color: #365442;
+        font-weight: 750;
+        border-bottom: 1px solid #e2ece4;
+        white-space: nowrap;
+        padding: 13px;
+    }
+
+    .slipzy-table tbody td {
+        padding: 13px;
+        vertical-align: middle;
+        color: #58685d;
+    }
+
+    .slipzy-table tbody tr:hover {
+        background: #f8fbf8;
+    }
+
+.category-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #eaf6ed;
+    color: #367c52;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.record-count {
+    color: #718277;
+    background: #eff6f0;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.empty-state,
+.empty-chart {
+    background: #fff;
+    border: 1px dashed #d4e3d7;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    color: #819087;
+    font-size: 12px;
+}
+
+    .empty-state > i {
+        font-size: 36px;
+        color: #69c998;
+    }
+
+    .empty-state h3 {
+        color: #163628;
+        font-size: 16px;
+        font-weight: 750;
+        margin: 12px 0 7px;
+    }
+
+    .empty-state p {
+        margin-bottom: 17px;
+    }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1100px) {
+    .warranty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid,
+    .warranty-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:768px) {
+    .slipzy-page {
+        padding-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        width: 100%;
+    }
+
+        .filter-actions > * {
+            flex: 1;
+        }
+
+    .expense-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-design-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-welcome-card {
+        min-height: 250px;
+    }
+
+    .warranty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-intro {
+        padding: 18px;
+    }
+
+        .report-intro h2 {
+            font-size: 17px;
+        }
+
+    .report-bunny {
+        width: 75px;
+        height: 85px;
+    }
+}
+
+@media(max-width:480px) {
+    .stats-grid,
+    .warranty-stats,
+    .report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+        .stat-card strong {
+            font-size: 18px;
+        }
+
+        .stat-card span {
+            font-size: 10px;
+        }
+
+    .report-intro {
+        gap: 8px;
+    }
+
+    .report-bunny {
+        width: 60px;
+        height: 70px;
+    }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+    .sidebar,
+    .top-header,
+    .filter-form,
+    .filter-pills,
+    .slipzy-button,
+    .slipzy-outline-button {
+        display: none !important;
+    }
+
+    .content-card,
+    .warranty-design-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .slipzy-page {
+        padding: 0;
+    }
+}
